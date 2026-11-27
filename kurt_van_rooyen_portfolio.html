@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Kurt Van Rooyen — IT support, desktop support and network operations professional based in Cape Town, South Africa.">
+  <title>Kurt Van Rooyen | IT Support & NOC</title>
+  <style>
+    :root {
+      --bg: #0b1020; --panel: #121a2d; --panel2: #172238;
+      --text: #edf2ff; --muted: #a8b4cb; --accent: #69e0c2;
+      --accent2: #89aaff; --line: rgba(255,255,255,.10);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; color: var(--text); background:
+      radial-gradient(circle at 80% 0%, rgba(105,224,194,.13), transparent 30rem),
+      radial-gradient(circle at 0% 35%, rgba(137,170,255,.12), transparent 28rem), var(--bg);
+      font: 16px/1.65 system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+    }
+    a { color: inherit; text-decoration: none; }
+    .wrap { width: min(1100px, 92%); margin: auto; }
+    header { display:flex; align-items:center; justify-content:space-between; gap:24px; padding:24px 0; }
+    .brand { font-weight:800; letter-spacing:.04em; }
+    .brand span { color:var(--accent); }
+    nav { display:flex; flex-wrap:wrap; gap:22px; color:var(--muted); font-size:.92rem; }
+    nav a:hover, .text-link:hover { color:var(--accent); }
+    .hero { padding:76px 0 64px; display:grid; grid-template-columns:1.4fr .8fr; gap:48px; align-items:center; }
+    .eyebrow { color:var(--accent); text-transform:uppercase; letter-spacing:.16em; font-size:.78rem; font-weight:750; }
+    h1 { font-size:clamp(2.7rem, 7vw, 5.2rem); line-height:1.03; letter-spacing:-.055em; margin:16px 0 20px; }
+    h1 span { color:var(--accent); }
+    .lead { color:var(--muted); max-width:650px; font-size:1.1rem; }
+    .actions { display:flex; flex-wrap:wrap; gap:12px; margin-top:28px; }
+    .btn { display:inline-flex; align-items:center; justify-content:center; padding:12px 18px; border-radius:12px; font-weight:750; border:1px solid var(--line); }
+    .btn.primary { color:#07131a; background:var(--accent); border-color:var(--accent); }
+    .btn:hover { transform:translateY(-2px); }
+    .profile-card { background:linear-gradient(145deg, rgba(105,224,194,.12), rgba(137,170,255,.08)); border:1px solid var(--line); border-radius:24px; padding:28px; }
+    .profile-card .monogram { width:72px; height:72px; border-radius:20px; display:grid; place-items:center; font-size:1.7rem; font-weight:900; color:#07131a; background:var(--accent); margin-bottom:22px; }
+    .profile-card h2 { margin:0 0 8px; font-size:1.35rem; }
+    .profile-card p { color:var(--muted); margin:0; }
+    .quick { display:grid; gap:14px; margin-top:24px; }
+    .quick div { border-top:1px solid var(--line); padding-top:12px; }
+    .quick strong { display:block; font-size:.8rem; color:var(--muted); font-weight:600; }
+    section { padding:52px 0; }
+    .section-head { margin-bottom:26px; }
+    h2 { font-size:clamp(1.8rem, 4vw, 2.6rem); line-height:1.15; letter-spacing:-.035em; margin:8px 0; }
+    .section-intro { color:var(--muted); max-width:700px; }
+    .grid { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
+    .card { background:rgba(18,26,45,.82); border:1px solid var(--line); border-radius:18px; padding:22px; }
+    .card h3 { margin:0 0 8px; font-size:1.08rem; }
+    .card p, .card li { color:var(--muted); }
+    .card p { margin:0; }
+    .skills { display:flex; flex-wrap:wrap; gap:10px; }
+    .skill { border:1px solid rgba(105,224,194,.25); background:rgba(105,224,194,.07); color:#d7fff4; padding:8px 12px; border-radius:999px; font-size:.9rem; }
+    .timeline { display:grid; gap:16px; }
+    .job { display:grid; grid-template-columns:220px 1fr; gap:24px; }
+    .job .date { color:var(--accent); font-size:.9rem; font-weight:700; }
+    .job h3 { margin:0; font-size:1.2rem; }
+    .job .company { color:var(--muted); margin:3px 0 12px; }
+    ul { padding-left:20px; margin:10px 0 0; }
+    li + li { margin-top:5px; }
+    .education { display:grid; grid-template-columns:repeat(2,1fr); gap:14px; }
+    .edu strong { display:block; }
+    .edu span { color:var(--muted); font-size:.94rem; }
+    .contact { display:flex; align-items:center; justify-content:space-between; gap:30px; padding:32px; border-radius:24px; background:var(--panel2); border:1px solid var(--line); }
+    .contact p { color:var(--muted); margin:8px 0 0; }
+    footer { color:var(--muted); border-top:1px solid var(--line); padding:24px 0 36px; font-size:.88rem; }
+    @media (max-width:760px) {
+      header { align-items:flex-start; flex-direction:column; }
+      .hero { grid-template-columns:1fr; padding:48px 0; gap:28px; }
+      .grid { grid-template-columns:1fr; }
+      .job { grid-template-columns:1fr; gap:8px; }
+      .education { grid-template-columns:1fr; }
+      .contact { flex-direction:column; align-items:flex-start; }
+      nav { gap:14px; }
+    }
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a class="brand" href="#top">KURT<span>.</span></a>
+    <nav aria-label="Main navigation">
+      <a href="#about">About</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#education">Education</a><a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div>
+        <div class="eyebrow">IT Support · Desktop Support · Network Operations</div>
+        <h1>Kurt Van<br><span>Rooyen.</span></h1>
+        <p class="lead">IT support and network operations professional based in Cape Town, South Africa. I enjoy solving technical problems, supporting users, and helping teams keep services reliable.</p>
+        <div class="actions">
+          <a class="btn primary" href="#experience">View my experience</a>
+          <a class="btn" href="mailto:kurtvanrooyen0711@gmail.com">Get in touch</a>
+        </div>
+      </div>
+      <aside class="profile-card">
+        <div class="monogram">KR</div>
+        <h2>NOC Team Lead</h2>
+        <p>Sintrex Integrations</p>
+        <div class="quick">
+          <div><strong>Based in</strong>Cape Town, South Africa</div>
+          <div><strong>Focus</strong>Monitoring · Troubleshooting · Escalations</div>
+          <div><strong>Approach</strong>Customer-focused, dependable, and collaborative</div>
+        </div>
+      </aside>
+    </section>
+
+    <section id="about">
+      <div class="section-head">
+        <div class="eyebrow">A little about me</div>
+        <h2>Practical support.<br>Reliable operations.</h2>
+        <p class="section-intro">I have experience across technical support, desktop support, hardware repair, customer service, and NOC operations. My work includes monitoring client infrastructure, investigating alarms, logging and tracking incidents in ServiceNow, and escalating issues in line with SLA requirements. I also support team development through mentoring, cross-training, and clear operational documentation.</p>
+      </div>
+      <div class="grid">
+        <div class="card"><h3>Technical troubleshooting</h3><p>Diagnosing hardware, software, device, and network-related issues and helping restore service.</p></div>
+        <div class="card"><h3>Service operations</h3><p>Monitoring infrastructure, performing health checks, reporting abnormalities, and following escalation procedures.</p></div>
+        <div class="card"><h3>Team support</h3><p>Acting as an escalation point, mentoring colleagues, and maintaining useful SOPs and how-to guides.</p></div>
+      </div>
+    </section>
+
+    <section id="experience">
+      <div class="section-head">
+        <div class="eyebrow">Career history</div>
+        <h2>Professional experience</h2>
+      </div>
+      <div class="timeline">
+        <article class="card job">
+          <div class="date">Nov 2022 – Present</div>
+          <div>
+            <h3>NOC Team Lead</h3><div class="company">Sintrex Integrations</div>
+            <ul>
+              <li>Monitor client network infrastructure, investigate alarms, identify abnormalities, and escalate according to SLAs.</li>
+              <li>Create and manage ServiceNow calls and tickets, perform health checks, and compile client reports.</li>
+              <li>Provide Linux (Ubuntu) administrative support and work with virtual machines and remote desktops.</li>
+              <li>Serve as an escalation point for operators and coordinate unresolved incidents with relevant teams.</li>
+              <li>Mentor and cross-train team members; support team capacity, performance, and operational processes.</li>
+              <li>Develop, test, and maintain SOPs and how-to documentation.</li>
+            </ul>
+          </div>
+        </article>
+        <article class="card job">
+          <div class="date">Oct 2022 – Nov 2022</div>
+          <div>
+            <h3>Laptop Technician</h3><div class="company">Partserve</div>
+            <ul>
+              <li>Diagnosed hardware and software issues and repaired or replaced laptop components.</li>
+              <li>Installed RAM, storage drives, screens, keyboards, and other hardware; completed software installations.</li>
+            </ul>
+          </div>
+        </article>
+        <article class="card job">
+          <div class="date">May 2022 – Sep 2022</div>
+          <div>
+            <h3>Technical Support Agent</h3><div class="company">Amazon Development Centre</div>
+            <ul>
+              <li>Troubleshot Amazon devices including Fire tablets, Fire TV devices, Kindle e-readers, and Smart TVs.</li>
+              <li>Assisted customers with application, software, device, and retail-related technical queries.</li>
+            </ul>
+          </div>
+        </article>
+        <article class="card job">
+          <div class="date">Dec 2020 – Jun 2021</div>
+          <div>
+            <h3>Desktop Support Technician Intern</h3><div class="company">Mitchell’s Plain High School</div>
+            <ul>
+              <li>Supported school desktops and laptops, installed Windows and common applications, and resolved hardware and software issues.</li>
+              <li>Installed and replaced computer components including RAM, CPUs, SSDs, HDDs, and motherboards.</li>
+            </ul>
+          </div>
+        </article>
+        <article class="card job">
+          <div class="date">May 2019 – Mar 2020</div>
+          <div>
+            <h3>Customer Service Agent</h3><div class="company">Amazon Development Centre</div>
+            <ul>
+              <li>Handled customer enquiries through telephone, email, and digital support channels.</li>
+              <li>Provided customer-focused assistance and troubleshooting for Amazon devices.</li>
+            </ul>
+          </div>
+        </article>
+        <article class="card job">
+          <div class="date">Apr 2018 – Feb 2019</div>
+          <div>
+            <h3>Stores Assistant</h3><div class="company">Polyoak Packaging</div>
+            <ul><li>Picked, checked, packed, and delivered stock accurately according to order requirements.</li></ul>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="skills">
+      <div class="section-head">
+        <div class="eyebrow">Technical toolkit</div>
+        <h2>Skills & knowledge</h2>
+        <p class="section-intro">A foundation in support, operations, and infrastructure troubleshooting.</p>
+      </div>
+      <div class="skills">
+        <span class="skill">IT / Technical Support</span><span class="skill">Desktop Support</span><span class="skill">NOC Operations</span><span class="skill">Network Monitoring</span><span class="skill">ServiceNow</span><span class="skill">Incident & Ticket Management</span><span class="skill">SLA Escalation</span><span class="skill">Ubuntu Linux</span><span class="skill">Cisco Fundamentals</span><span class="skill">Subnetting</span><span class="skill">Virtual Machines</span><span class="skill">Remote Desktops</span><span class="skill">PC / Laptop Hardware</span><span class="skill">Windows 7 / 8 / 10</span><span class="skill">Microsoft Word & Excel</span><span class="skill">SOP Documentation</span><span class="skill">Customer Service</span><span class="skill">Team Leadership</span><span class="skill">Communication</span>
+      </div>
+    </section>
+
+    <section id="education">
+      <div class="section-head">
+        <div class="eyebrow">Education & training</div>
+        <h2>Qualifications</h2>
+      </div>
+      <div class="education">
+        <div class="card edu"><strong>Technical Support Certificate – NQF Level 4</strong><span>Northlink College, Tygerberg Campus · 2021<br>A+ and N+ modules</span></div>
+        <div class="card edu"><strong>Matric</strong><span>Oval North, Mitchell’s Plain · 2017</span></div>
+        <div class="card edu"><strong>Quality Control Techniques Certificate</strong><span>Cape Peninsula University of Technology · 2022</span></div>
+        <div class="card edu"><strong>First Aid Level 1</strong><span>Dynamikos · 2023</span></div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="contact">
+        <div>
+          <div class="eyebrow">Contact</div>
+          <h2>Let’s connect.</h2>
+          <p>Open to discussing IT support, desktop support, and network operations opportunities.</p>
+        </div>
+        <div>
+          <a class="btn primary" href="mailto:kurtvanrooyen0711@gmail.com">Email Kurt</a>
+          <p><a class="text-link" href="tel:+27846205534">084 620 5534</a></p>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer>© 2026 Kurt Van Rooyen · Cape Town, South Africa</footer>
+</div>
+</body>
+</html>
